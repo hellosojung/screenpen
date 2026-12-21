@@ -116,7 +116,7 @@ private final class HelpPanelView: NSView {
             ("⌃⌥~", "전체 지우기"),
             ("⌃⌥O", "도움말 켜기/끄기"),
             ("Esc", "도구 끄기"),
-            ("⌘Q", "ScreenPen 종료 (도구 사용 중)")
+            ("⌘Q", "ScreenPen 종료")
         ]
 
         for (index, row) in rows.enumerated() {

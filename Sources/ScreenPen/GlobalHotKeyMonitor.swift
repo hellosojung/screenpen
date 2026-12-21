@@ -49,12 +49,11 @@ final class GlobalHotKeyMonitor {
         if isEnabled {
             guard activeModeHotKeyRefs.isEmpty else { return }
 
-            // Escape (8), Command+Z (9) and Command+Q (10) are only captured while a tool
-            // is active, so other apps keep their own Command+Z / Command+Q otherwise.
+            // Escape (8) and Command+Z (9) are only captured while a tool is active,
+            // so other apps keep their own Command+Z the rest of the time.
             let hotKeys: [(UInt32, UInt32, UInt32)] = [
                 (8, UInt32(kVK_Escape), 0),
-                (9, UInt32(kVK_ANSI_Z), UInt32(cmdKey)),
-                (10, UInt32(kVK_ANSI_Q), UInt32(cmdKey))
+                (9, UInt32(kVK_ANSI_Z), UInt32(cmdKey))
             ]
             for (id, keyCode, modifiers) in hotKeys {
                 var hotKeyRef: EventHotKeyRef?
@@ -121,18 +120,21 @@ final class GlobalHotKeyMonitor {
     }
 
     private func registerCarbonHotKeys() {
-        let modifierFlags = UInt32(controlKey | optionKey)
-        let hotKeys: [(UInt32, UInt32)] = [
-            (1, UInt32(kVK_ANSI_1)),
-            (2, UInt32(kVK_ANSI_2)),
-            (3, UInt32(kVK_ANSI_3)),
-            (4, UInt32(kVK_ANSI_4)),
-            (5, UInt32(kVK_ANSI_5)),
-            (6, UInt32(kVK_ANSI_Grave)),
-            (7, UInt32(kVK_ANSI_O))
+        let controlOption = UInt32(controlKey | optionKey)
+        let hotKeys: [(UInt32, UInt32, UInt32)] = [
+            (1, UInt32(kVK_ANSI_1), controlOption),
+            (2, UInt32(kVK_ANSI_2), controlOption),
+            (3, UInt32(kVK_ANSI_3), controlOption),
+            (4, UInt32(kVK_ANSI_4), controlOption),
+            (5, UInt32(kVK_ANSI_5), controlOption),
+            (6, UInt32(kVK_ANSI_Grave), controlOption),
+            (7, UInt32(kVK_ANSI_O), controlOption),
+            // Always-on by user choice: this takes Command+Q away from every other app
+            // while ScreenPen is running.
+            (10, UInt32(kVK_ANSI_Q), UInt32(cmdKey))
         ]
 
-        for (id, keyCode) in hotKeys {
+        for (id, keyCode, modifierFlags) in hotKeys {
             var hotKeyRef: EventHotKeyRef?
             let hotKeyID = EventHotKeyID(signature: hotKeySignature, id: id)
             let status = RegisterEventHotKey(
