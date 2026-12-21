@@ -49,11 +49,12 @@ final class GlobalHotKeyMonitor {
         if isEnabled {
             guard activeModeHotKeyRefs.isEmpty else { return }
 
-            // Escape (id 8) and Command+Z (id 9) are only captured while a tool is active,
-            // so other apps keep their own Command+Z the rest of the time.
+            // Escape (8), Command+Z (9) and Command+Q (10) are only captured while a tool
+            // is active, so other apps keep their own Command+Z / Command+Q otherwise.
             let hotKeys: [(UInt32, UInt32, UInt32)] = [
                 (8, UInt32(kVK_Escape), 0),
-                (9, UInt32(kVK_ANSI_Z), UInt32(cmdKey))
+                (9, UInt32(kVK_ANSI_Z), UInt32(cmdKey)),
+                (10, UInt32(kVK_ANSI_Q), UInt32(cmdKey))
             ]
             for (id, keyCode, modifiers) in hotKeys {
                 var hotKeyRef: EventHotKeyRef?
@@ -172,6 +173,9 @@ final class GlobalHotKeyMonitor {
             command = .deactivate
         case 9:
             command = .undo
+        case 10:
+            DispatchQueue.main.async { NSApp.terminate(nil) }
+            return
         default:
             command = nil
         }

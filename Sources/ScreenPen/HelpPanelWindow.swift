@@ -1,7 +1,7 @@
 import AppKit
 
 final class HelpPanelWindow: NSPanel {
-    private let panelSize = NSSize(width: 340, height: 272)
+    private let panelSize = NSSize(width: 340, height: 291)
     private var dragStartMouseLocation: NSPoint?
     private var dragStartFrameOrigin: NSPoint?
     var onFrameChanged: (() -> Void)?
@@ -94,14 +94,14 @@ private final class HelpPanelView: NSView {
 
         drawText(
             "ScreenPen 단축키",
-            in: NSRect(x: 18, y: 236, width: 304, height: 22),
+            in: NSRect(x: 18, y: 255, width: 304, height: 22),
             font: .systemFont(ofSize: 15, weight: .semibold),
             color: .labelColor
         )
 
         let separator = NSBezierPath()
-        separator.move(to: NSPoint(x: 18, y: 228))
-        separator.line(to: NSPoint(x: 322, y: 228))
+        separator.move(to: NSPoint(x: 18, y: 247))
+        separator.line(to: NSPoint(x: 322, y: 247))
         NSColor.separatorColor.setStroke()
         separator.lineWidth = 1
         separator.stroke()
@@ -115,11 +115,12 @@ private final class HelpPanelView: NSView {
             ("⌘Z", "되돌리기 (도구 사용 중)"),
             ("⌃⌥~", "전체 지우기"),
             ("⌃⌥O", "도움말 켜기/끄기"),
-            ("Esc", "도구 끄기")
+            ("Esc", "도구 끄기"),
+            ("⌘Q", "ScreenPen 종료 (도구 사용 중)")
         ]
 
         for (index, row) in rows.enumerated() {
-            let y = 201 - CGFloat(index) * 19
+            let y = 220 - CGFloat(index) * 19
             drawText(
                 row.0,
                 in: NSRect(x: 18, y: y, width: 62, height: 17),

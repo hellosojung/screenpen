@@ -33,6 +33,7 @@ swift run ScreenPen
 - `Control` + `Option` + `~`: **전체 지우기 (Clear All)**
 - `Control` + `Option` + `O`: **단축키 안내 오버레이** 표시/숨김
 - `Escape` 또는 **드로잉 중 우클릭**: 일반 마우스 상태로 복귀
+- `Command` + `Q`: **ScreenPen 종료** — 도구 사용 중이거나 메뉴 막대 메뉴가 열려 있을 때 동작
 
 ---
 

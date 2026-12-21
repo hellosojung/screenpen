@@ -80,7 +80,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(withTitle: "전체 지우기    ⌃⌥~", action: #selector(clear), keyEquivalent: "")
         menu.addItem(withTitle: "도구 끄기    Esc", action: #selector(deactivate), keyEquivalent: "")
         menu.addItem(.separator())
-        menu.addItem(withTitle: "ScreenPen 종료", action: #selector(quit), keyEquivalent: "")
+        menu.addItem(withTitle: "ScreenPen 종료", action: #selector(quit), keyEquivalent: "q")
 
         menu.items.forEach { $0.target = self }
         item.menu = menu
