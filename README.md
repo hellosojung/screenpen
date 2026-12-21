@@ -29,6 +29,7 @@ swift run ScreenPen
 - `Control` + `Option` + `3`: **스포트라이트 (Spotlight)** 토글
 - `Control` + `Option` + `4`: **macOS 내장 화면 확대** 켜기/끄기
 - `Control` + `Option` + `5`: **지우개 (Eraser)** 토글
+- `Command` + `Z`: **되돌리기 (Undo)** — 펜·형광펜·지우개·스포트라이트 사용 중에만 동작
 - `Control` + `Option` + `~`: **전체 지우기 (Clear All)**
 - `Control` + `Option` + `O`: **단축키 안내 오버레이** 표시/숨김
 - `Escape` 또는 **드로잉 중 우클릭**: 일반 마우스 상태로 복귀

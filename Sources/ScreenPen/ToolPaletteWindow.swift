@@ -406,8 +406,21 @@ private final class ToolPaletteView: NSView {
     }
 }
 
+private final class PaddedButtonCell: NSButtonCell {
+    static let imageInset: CGFloat = 10
+
+    override func drawImage(_ image: NSImage, withFrame frame: NSRect, in controlView: NSView) {
+        super.drawImage(image, withFrame: frame.offsetBy(dx: Self.imageInset, dy: 0), in: controlView)
+    }
+}
+
 @MainActor
 private final class PaletteToolButton: NSButton {
+    override class var cellClass: AnyClass? {
+        get { PaddedButtonCell.self }
+        set {}
+    }
+
     var isSelected = false {
         didSet { updateAppearance() }
     }

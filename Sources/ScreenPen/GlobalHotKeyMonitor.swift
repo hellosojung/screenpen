@@ -6,7 +6,7 @@ final class GlobalHotKeyMonitor {
     private let commandHandler: @MainActor @Sendable (LectureCommand) -> Void
     private var eventHandler: EventHandlerRef?
     private var hotKeyRefs: [EventHotKeyRef?] = []
-    private var deactivateHotKeyRef: EventHotKeyRef?
+    private var activeModeHotKeyRefs: [EventHotKeyRef] = []
     private var localMonitor: Any?
     private let hotKeySignature: OSType = 0x4C496E6B
 
@@ -47,27 +47,33 @@ final class GlobalHotKeyMonitor {
 
     func setDeactivateHotKeyEnabled(_ isEnabled: Bool) {
         if isEnabled {
-            guard deactivateHotKeyRef == nil else { return }
+            guard activeModeHotKeyRefs.isEmpty else { return }
 
-            var hotKeyRef: EventHotKeyRef?
-            let hotKeyID = EventHotKeyID(signature: hotKeySignature, id: 8)
-            let status = RegisterEventHotKey(
-                UInt32(kVK_Escape),
-                0,
-                hotKeyID,
-                GetApplicationEventTarget(),
-                0,
-                &hotKeyRef
-            )
-
-            if status == noErr {
-                deactivateHotKeyRef = hotKeyRef
-            } else {
-                NSLog("ScreenPen could not register Escape: %d", status)
+            // Escape (id 8) and Command+Z (id 9) are only captured while a tool is active,
+            // so other apps keep their own Command+Z the rest of the time.
+            let hotKeys: [(UInt32, UInt32, UInt32)] = [
+                (8, UInt32(kVK_Escape), 0),
+                (9, UInt32(kVK_ANSI_Z), UInt32(cmdKey))
+            ]
+            for (id, keyCode, modifiers) in hotKeys {
+                var hotKeyRef: EventHotKeyRef?
+                let status = RegisterEventHotKey(
+                    keyCode,
+                    modifiers,
+                    EventHotKeyID(signature: hotKeySignature, id: id),
+                    GetApplicationEventTarget(),
+                    0,
+                    &hotKeyRef
+                )
+                if status == noErr, let hotKeyRef {
+                    activeModeHotKeyRefs.append(hotKeyRef)
+                } else {
+                    NSLog("ScreenPen could not register active-mode hot key %d: %d", id, status)
+                }
             }
-        } else if let deactivateHotKeyRef {
-            UnregisterEventHotKey(deactivateHotKeyRef)
-            self.deactivateHotKeyRef = nil
+        } else {
+            activeModeHotKeyRefs.forEach { UnregisterEventHotKey($0) }
+            activeModeHotKeyRefs.removeAll()
         }
     }
 
@@ -164,6 +170,8 @@ final class GlobalHotKeyMonitor {
             command = .toggleHelpOverlay
         case 8:
             command = .deactivate
+        case 9:
+            command = .undo
         default:
             command = nil
         }
